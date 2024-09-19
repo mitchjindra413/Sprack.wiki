@@ -1,5 +1,5 @@
 # Authorization Flow - Frontend PKCE
-
+```mermaid
 sequenceDiagram
     participant User
     participant Client
@@ -14,3 +14,4 @@ sequenceDiagram
     AuthServer->>Client: Return token
     Client->>ResServer: Access resources with id token
     ResServer->>Client: Provide resources
+```
