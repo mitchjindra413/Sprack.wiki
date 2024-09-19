@@ -1,4 +1,6 @@
-# Authorization Flow - Frontend PKCE
+# Application Flows
+
+### Authorization Flow - Frontend PKCE
 ```mermaid
 sequenceDiagram
     participant User
