@@ -2,7 +2,7 @@
 ```mermaid
 sequenceDiagram
     participant User
-    participant Client
+    participant Client as React Client
     participant AuthServer as Authorization Server
     participant ResServer as Resource Server
 
