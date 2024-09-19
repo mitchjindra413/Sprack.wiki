@@ -1,0 +1,77 @@
+# Database Documentation
+
+This document provides an overview of the databases used in our various services.
+
+## User Service Database
+
+### Table: Users - Implements UserDetails
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary Key, Auto-increment |
+| username | VARCHAR(50) | Unique username |
+| email | VARCHAR(100) | User's email address |
+| password_hash | VARCHAR(256) | Hashed password |
+| created_at | TIMESTAMP | Account creation time |
+| updated_at | TIMESTAMP | Last update time |
+
+### Table: UserProfiles
+
+| Column | Type | Description |
+|--------|------|-------------|
+| user_id | INT | Foreign Key to Users.id |
+| full_name | VARCHAR(100) | User's full name |
+| bio | TEXT | User's biography |
+| avatar_url | VARCHAR(255) | URL to user's avatar image |
+
+## Message Service Database
+
+### Table: Messages
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary Key, Auto-increment |
+| sender_id | INT | Foreign Key to Users.id |
+| receiver_id | INT | Foreign Key to Users.id |
+| content | TEXT | Message content |
+| sent_at | TIMESTAMP | Time message was sent |
+| read_at | TIMESTAMP | Time message was read |
+
+### Table: Attachments
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary Key, Auto-increment |
+| message_id | INT | Foreign Key to Messages.id |
+| file_url | VARCHAR(255) | URL to attached file |
+| file_type | VARCHAR(50) | Type of attached file |
+
+## Workspace/Channel Service Database
+
+### Table: Workspaces
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary Key, Auto-increment |
+| name | VARCHAR(100) | Workspace name |
+| owner_id | INT | Foreign Key to Users.id |
+| created_at | TIMESTAMP | Workspace creation time |
+
+### Table: Channels
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary Key, Auto-increment |
+| workspace_id | INT | Foreign Key to Workspaces.id |
+| name | VARCHAR(100) | Channel name |
+| description | TEXT | Channel description |
+| created_at | TIMESTAMP | Channel creation time |
+
+### Table: WorkspaceMembers
+
+| Column | Type | Description |
+|--------|------|-------------|
+| workspace_id | INT | Foreign Key to Workspaces.id |
+| user_id | INT | Foreign Key to Users.id |
+| role | VARCHAR(50) | User role (e.g., 'admin', 'member') |
+| joined_at | TIMESTAMP | Time user joined the workspace |
