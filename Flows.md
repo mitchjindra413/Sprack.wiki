@@ -5,6 +5,7 @@
 sequenceDiagram
     participant User
     participant Client as React Client
+    participant Gateway as Gateway
     participant AuthServer as Authorization Server
     participant ResServer as Resource Server
 
